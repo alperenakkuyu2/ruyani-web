@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hesap ve Veri Silme - Borç Defteri / Debt Ledger</title>
+    <meta name="description" content="Borç Defteri (Akkuyu Labs) hesap ve veri silme adımları ve talep bilgileri.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass { background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(12px); }
+        [hidden] { display: none !important; }
+    </style>
+</head>
+<body class="pt-20 pb-20">
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-4">
+                <a href="/" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-blue-500 flex items-center justify-center">
+                        <i data-lucide="code-2" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">Akkuyu Labs</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="/" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Ana Sayfa</a>
+                    <a href="/borc-takip.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Borç Defteri</a>
+                    <a href="/privacy-borc.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Gizlilik</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex items-center justify-between gap-4">
+            <a href="/borc-takip.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                <span id="back-label">Borç Defteri</span>
+            </a>
+            <div class="inline-flex gap-2" role="group" aria-label="Language">
+                <button type="button" id="btn-tr" onclick="setLang('tr')" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-violet-600 text-white border border-violet-500">TR</button>
+                <button type="button" id="btn-en" onclick="setLang('en')" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white">EN</button>
+            </div>
+        </div>
+
+        <div class="text-center mb-12">
+            <div class="w-16 h-16 rounded-2xl bg-red-500/15 border border-red-500/25 flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="user-x" class="w-8 h-8 text-red-400"></i>
+            </div>
+            <h1 id="page-title" class="text-3xl sm:text-4xl font-bold text-white mb-4">Hesap ve Veri Silme</h1>
+            <p id="page-meta" class="text-slate-400">Borç Defteri (Akkuyu Labs) · Paket: com.alperen.borc_takip · 25.12.2026</p>
+        </div>
+
+        <div id="content-tr" class="space-y-6">
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">1. Uygulama İçinden Anında Silme (Önerilen)</h2>
+                <ol class="space-y-2 text-slate-300 text-sm leading-relaxed list-decimal pl-5">
+                    <li><strong class="text-white">Borç Defteri</strong> uygulamasını açın ve silmek istediğiniz Google hesabıyla giriş yapın.</li>
+                    <li>Alt çubuktan <strong class="text-white">Menü</strong> sekmesine dokunun.</li>
+                    <li><strong class="text-white">Yasal &amp; Hesap</strong> bölümünde <strong class="text-white">Hesabı Sil</strong> seçeneğine dokunup onaylayın.</li>
+                    <li>Güvenlik amacıyla Google hesabınızı yeniden doğrulamanız istenebilir; onayladığınızda silme işlemi tamamlanır.</li>
+                </ol>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">2. Hemen Silinen Veriler</h2>
+                <ul class="space-y-2 text-slate-300 text-sm leading-relaxed list-disc pl-5">
+                    <li>Firebase Auth kullanıcı hesabınız (e-posta, ad ve kullanıcı kimliği).</li>
+                    <li>Cloud Firestore üzerindeki tüm aktif/geçmiş borç-alacak kayıtlarınız, kısmi ödeme hareketleri, defterler, IBAN kayıtları, şablonlar, ödünç eşyalar, mutabakatlar, fiş üst verileri, tercihler ve ekip davet kayıtları.</li>
+                    <li>Bir işletmeye personel olarak katıldıysanız ilgili işletmenin ekip listesindeki üyelik kaydınız.</li>
+                    <li>Cihazınızdaki yerel veriler, fiş görselleri, PIN kilidi ve abonelik önbelleği.</li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">3. Saklama Süresi Sonunda Otomatik Silinen Veriler</h2>
+                <ul class="space-y-2 text-slate-300 text-sm leading-relaxed list-disc pl-5">
+                    <li><strong class="text-white">Firebase Analytics / BigQuery:</strong> Olay verileri hedef <strong class="text-white">365 gün</strong> sonunda otomatik olarak sona erer (kişisel defter tutarı, isim veya IBAN içermez).</li>
+                    <li><strong class="text-white">Firebase Crashlytics:</strong> Anonim teknik kilitlenme raporları yaklaşık <strong class="text-white">90 gün</strong> sonra otomatik silinir.</li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">4. Uygulama Dışı (Web / E-posta) Silme Talebi</h2>
+                <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                    Uygulamaya erişiminiz yoksa ya da <strong class="text-white">RevenueCat</strong> müşteri kaydınız / bir patronun defterindeki geçmiş personel taslaklarınız için silme talebi açmak istiyorsanız, kayıtlı Google e-posta adresinizden bize yazın. Talebiniz en geç <strong class="text-white">7 iş günü</strong> içinde işleme alınır.
+                </p>
+                <a href="mailto:destekborc@akkuyulabs.com.tr?subject=Bor%C3%A7%20Defteri%20Hesap%20Silme%20Talebi" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-colors">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    E-posta ile Silme Talebi Gönder
+                </a>
+                <p class="text-slate-400 text-xs mt-4">Not: Aktif bir Google Play aboneliğiniz varsa, ücret yenilemesini durdurmak için Google Play &gt; Abonelikler bölümünden aboneliğinizi ayrıca iptal etmeniz gerekir.</p>
+            </div>
+        </div>
+
+        <div id="content-en" class="space-y-6" hidden>
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">1. Instant In-App Deletion (Recommended)</h2>
+                <ol class="space-y-2 text-slate-300 text-sm leading-relaxed list-decimal pl-5">
+                    <li>Open <strong class="text-white">Debt Ledger</strong> and sign in with the Google account you want to delete.</li>
+                    <li>Tap the <strong class="text-white">Menu</strong> tab on the bottom navigation bar.</li>
+                    <li>Under <strong class="text-white">Legal &amp; Account</strong>, tap <strong class="text-white">Delete Account</strong> and confirm.</li>
+                    <li>You may be asked to re-verify your Google account for security; once confirmed, deletion completes immediately.</li>
+                </ol>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">2. Data Deleted Immediately</h2>
+                <ul class="space-y-2 text-slate-300 text-sm leading-relaxed list-disc pl-5">
+                    <li>Your Firebase Auth user account (email, name, and user ID).</li>
+                    <li>All Cloud Firestore data owned by your account: active/archived ledger records, partial payment history, ledgers, IBAN records, templates, lent items, reconciliations, receipt metadata, preferences, and invite records.</li>
+                    <li>Your membership entry in any linked business's team list if you joined as staff.</li>
+                    <li>Local device data, receipt image files, app PIN lock, and local subscription cache.</li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">3. Data That Expires Automatically</h2>
+                <ul class="space-y-2 text-slate-300 text-sm leading-relaxed list-disc pl-5">
+                    <li><strong class="text-white">Firebase Analytics / BigQuery:</strong> Event tables have a <strong class="text-white">365-day</strong> retention target (no names, amounts, or IBANs are logged).</li>
+                    <li><strong class="text-white">Firebase Crashlytics:</strong> Anonymous technical crash logs expire after approximately <strong class="text-white">90 days</strong>.</li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">4. External (Web / Email) Deletion Request</h2>
+                <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                    If you cannot access the app, or wish to request deletion of your <strong class="text-white">RevenueCat</strong> customer record or historical staff drafts inside an owner's ledger, email us from your registered Google account address. Requests are processed within <strong class="text-white">7 business days</strong>.
+                </p>
+                <a href="mailto:destekborc@akkuyulabs.com.tr?subject=Debt%20Ledger%20Account%20Deletion%20Request" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-colors">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    Send Deletion Request by Email
+                </a>
+                <p class="text-slate-400 text-xs mt-4">Note: If you have an active Google Play subscription, please also cancel it in Google Play &gt; Subscriptions to stop future billing.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 border-t border-slate-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 py-8 text-center">
+            <p class="text-slate-500 text-sm">© 2026 Akkuyu Labs. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        function setLang(lang) {
+            const en = lang === 'en';
+            document.documentElement.lang = en ? 'en' : 'tr';
+            document.getElementById('content-tr').hidden = en;
+            document.getElementById('content-en').hidden = !en;
+            document.getElementById('page-title').textContent = en ? 'Account & Data Deletion' : 'Hesap ve Veri Silme';
+            document.getElementById('page-meta').textContent = en
+                ? 'Debt Ledger (Akkuyu Labs) · Package: com.alperen.borc_takip · 25.12.2026'
+                : 'Borç Defteri (Akkuyu Labs) · Paket: com.alperen.borc_takip · 25.12.2026';
+            document.getElementById('back-label').textContent = en ? 'Debt Ledger' : 'Borç Defteri';
+            const btnTr = document.getElementById('btn-tr');
+            const btnEn = document.getElementById('btn-en');
+            btnTr.className = en
+                ? 'px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white'
+                : 'px-3 py-1.5 rounded-lg text-sm font-semibold bg-violet-600 text-white border border-violet-500';
+            btnEn.className = en
+                ? 'px-3 py-1.5 rounded-lg text-sm font-semibold bg-violet-600 text-white border border-violet-500'
+                : 'px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white';
+        }
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('glass', window.scrollY > 20);
+            navbar.classList.toggle('border-b', window.scrollY > 20);
+            navbar.classList.toggle('border-slate-800', window.scrollY > 20);
+        });
+    </script>
+</body>
+</html>

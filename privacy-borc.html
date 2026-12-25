@@ -4,45 +4,40 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gizlilik Politikası - Borç Takip</title>
-    <meta name="description" content="Borç Takip uygulaması gizlilik politikası.">
-    
+    <title>Gizlilik Politikası - Borç Defteri / Debt Ledger</title>
+    <meta name="description" content="Borç Defteri (Akkuyu Labs) gizlilik politikası ve KVKK aydınlatma metni.">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
-        
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-        
+
         .gradient-text {
             background: linear-gradient(135deg, #6366f1, #8b5cf6, #3b82f6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .glass {
             background: rgba(30, 41, 59, 0.8);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
-        
-        .mobile-menu {
-            transform: translateX(100%);
-            transition: transform 0.3s ease;
-        }
-        
-        .mobile-menu.open {
-            transform: translateX(0);
-        }
+
+        .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease; }
+        .mobile-menu.open { transform: translateX(0); }
+        [hidden] { display: none !important; }
     </style>
 </head>
 <body class="pt-20 pb-20">
@@ -55,19 +50,19 @@
                     </div>
                     <span class="text-xl font-bold gradient-text">Akkuyu Labs</span>
                 </a>
-                
+
                 <div class="hidden md:flex items-center gap-8">
                     <a href="/" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Ana Sayfa</a>
-                    <a href="/borc-takip.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Borç Takip</a>
+                    <a href="/borc-takip.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Borç Defteri</a>
                     <a href="/ruyani.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Rüyani</a>
                 </div>
-                
+
                 <button id="menuBtn" class="md:hidden p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition-colors">
                     <i data-lucide="menu" class="w-6 h-6"></i>
                 </button>
             </div>
         </div>
-        
+
         <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-64 h-full bg-slate-900/95 backdrop-blur-md border-l border-slate-800 md:hidden">
             <div class="p-6">
                 <button id="closeMenu" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-white">
@@ -75,7 +70,7 @@
                 </button>
                 <div class="mt-12 space-y-4">
                     <a href="/" class="block text-lg font-medium text-slate-300 hover:text-white">Ana Sayfa</a>
-                    <a href="/borc-takip.html" class="block text-lg font-medium text-slate-300 hover:text-white">Borç Takip</a>
+                    <a href="/borc-takip.html" class="block text-lg font-medium text-slate-300 hover:text-white">Borç Defteri</a>
                     <a href="/ruyani.html" class="block text-lg font-medium text-slate-300 hover:text-white">Rüyani</a>
                 </div>
             </div>
@@ -83,115 +78,168 @@
     </nav>
 
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-8">
-            <a href="/" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+        <div class="mb-8 flex items-center justify-between gap-4">
+            <a href="/borc-takip.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
                 <i data-lucide="arrow-left" class="w-5 h-5"></i>
-                Ana Sayfa
+                <span id="back-label">Borç Defteri</span>
             </a>
+            <div class="inline-flex gap-2" role="group" aria-label="Language">
+                <button type="button" id="btn-tr" onclick="setLang('tr')" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-violet-600 text-white border border-violet-500">TR</button>
+                <button type="button" id="btn-en" onclick="setLang('en')" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white">EN</button>
+            </div>
         </div>
 
         <div class="text-center mb-12">
             <div class="w-16 h-16 rounded-2xl bg-violet-500/20 flex items-center justify-center mx-auto mb-6">
                 <i data-lucide="shield" class="w-8 h-8 text-violet-400"></i>
             </div>
-            <h1 class="text-3xl sm:text-4xl font-bold text-white mb-4">
-                Borç Takip Gizlilik Politikası
+            <h1 id="page-title" class="text-3xl sm:text-4xl font-bold text-white mb-4">
+                Borç Defteri Gizlilik Politikası
             </h1>
-            <p class="text-slate-400">
-                Son güncelleme: 14 Şubat 2026
+            <p id="page-meta" class="text-slate-400">
+                Son güncelleme: 25.12.2026
             </p>
         </div>
 
-        <div class="space-y-8">
+        <div id="content-tr" class="space-y-6">
             <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
                 <p class="text-slate-300 leading-relaxed">
-                    Borç Takip uygulaması ("Uygulama"), Akkuyu Labs tarafından geliştirilmiştir. Gizliliğinize saygı duyuyoruz. 
-                    Bu politika, borç/alacak kayıtlarınızı yönetirken verilerinizin nasıl işlendiğini, saklandığını ve korunduğunu açıklar.
+                    "Borç Defteri" ("Uygulama") olarak kişisel verilerinizin güvenliğine ve gizliliğine büyük önem veriyoruz.
+                    Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında haklarınızı ve veri işleme süreçlerimizi açıklar.
                 </p>
             </div>
 
             <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
-                <h2 class="text-xl font-semibold text-white mb-4">1. Toplanan Bilgiler</h2>
-                <div class="text-slate-400 leading-relaxed whitespace-pre-line">
-Uygulama, temel işlevlerini yerine getirebilmek için aşağıdaki bilgileri işleyebilir:
-
-• **Hesap Bilgileri:** Google ile giriş yaptığınızda e-posta adresiniz ve profil isminiz (Kimlik doğrulama için).
-• **Finansal Kayıtlar:** Uygulamaya kendi eklediğiniz borç/alacak kayıtları, tutarlar, kişi isimleri ve notlar.
-• **Cihaz Verileri:** Hata ayıklama için cihaz modeli ve işletim sistemi sürümü (Firebase Crashlytics).
-• **Tercihler:** Seçtiğiniz dil, para birimi ve tema ayarları.
-
-Bu bilgiler bulut tabanlı sistemlerimizde (Firebase) güvenle saklanır.
-                </div>
+                <h2 class="text-xl font-semibold text-white mb-4">1. Toplanan Veriler ve Kullanım Amacı</h2>
+                <ul class="space-y-2.5 text-slate-300 text-sm leading-relaxed list-disc pl-5">
+                    <li><strong class="text-white">Kimlik Bilgileri:</strong> Google ile giriş yapıldığında ad, soyad, e-posta adresi ve kullanıcı kimliği. <em>(Kimlik doğrulama ve hesap yönetimi için)</em></li>
+                    <li><strong class="text-white">Finansal ve Çalışma Alanı Verileri:</strong> Uygulamaya kendi isteğinizle girdiğiniz borç/alacak kayıtları, tutarlar, vadeler, notlar ve isteğe bağlı IBAN bilgileri (IBAN numarası, banka adı, hesap sahibi ad-soyad). <em>(Hizmetin sunulması ve cihazlar arası eşitleme için)</em></li>
+                    <li><strong class="text-white">Fiş Arşivi:</strong> Eklediğiniz fiş/dekont görselleri yalnızca cihazınızda saklanır. Buluta yalnızca başlık, tarih ve yerel dosya adı üst verisi eşitlenir.</li>
+                    <li><strong class="text-white">Ekip / Personel Yönetimi (İsteğe Bağlı):</strong> Davet kodu oluşturduğunuzda veya bir işletmeye katıldığınızda davet kodu, işletme/patron adı, ekip üyesi adı ve personel onay taslakları ilgili patronun çalışma alanında saklanır.</li>
+                    <li><strong class="text-white">Satın Alma ve Abonelik Verileri:</strong> Uygulama içi abonelik ve satın alma geçmişi (<code class="text-violet-300">pro_aylik</code>, <code class="text-violet-300">pro_yillik</code>, <code class="text-violet-300">reklamsiz_yillik</code>), abonelik haklarınızı doğrulamak amacıyla işlenir.</li>
+                    <li><strong class="text-white">Cihaz ve Kullanım Verileri:</strong> Cihaz modeli, işletim sistemi sürümü, uygulama sürümü, IP adresinden türetilen yaklaşık konum ve uygulama içi etkileşimler. <em>(Hata takibi, yapılandırma, ölçüm ve performans iyileştirmesi için)</em></li>
+                </ul>
             </div>
 
             <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
-                <h2 class="text-xl font-semibold text-white mb-4">2. Bilgilerin Kullanımı</h2>
-                <div class="text-slate-400 leading-relaxed whitespace-pre-line">
-Toplanan bilgiler şu amaçlarla kullanılır:
-
-• **Veri Senkronizasyonu:** Kayıtlarınıza farklı cihazlardan erişebilmenizi sağlamak.
-• **Hesaplama:** Güncel döviz ve altın kurlarını çekerek toplam varlık durumunuzu hesaplamak.
-• **Hatırlatmalar:** Ödeme günü gelen borçlarınız için yerel bildirimler göndermek.
-• **Uygulama İyileştirme:** Karşılaşılan teknik hataları (crash) analiz edip düzeltmek.
-• **Reklamlar:** Uygulamanın ücretsiz kalabilmesi için Google AdMob aracılığıyla kişiselleştirilmiş reklamlar sunmak.
-                </div>
+                <h2 class="text-xl font-semibold text-white mb-4">2. Üçüncü Taraf Hizmetleri</h2>
+                <ul class="space-y-2.5 text-slate-300 text-sm leading-relaxed list-disc pl-5">
+                    <li><strong class="text-white">Google AdMob:</strong> Reklam sunumu, ölçüm ve dolandırıcılığı önleme amacıyla IP adresinden türetilen yaklaşık konum, uygulama/reklam etkileşimleri, tanılama bilgileri ve Reklam Kimliği (Advertising ID / App Set ID) verilerini toplayabilir ve Google reklam hizmetleriyle paylaşabilir. EEA/UK bölgelerinde Google UMP rıza tercihleri uygulanır.</li>
+                    <li><strong class="text-white">RevenueCat ve Google Play Billing:</strong> Abonelik doğrulama ve hak yönetimi için satın alma geçmişi ve abonelik durumu işlenir. RevenueCat'e ham e-posta, ad veya ham kullanıcı kimliği yerine tek yönlü şifrelenmiş anonim kimlik (<code class="text-violet-300">rc_&lt;hash&gt;</code>) iletilir.</li>
+                    <li><strong class="text-white">Firebase (Auth, Firestore, Crashlytics, Remote Config):</strong> Kimlik doğrulama, verilerinizi aktarımda şifreli olarak saklama, uygulama yapılandırması (kurulum ve sürüm bilgisi) ve çökme tespiti için Google altyapısı kullanılır. Crashlytics varsayılan olarak teknik kilitlenme raporlarını yaklaşık 90 gün saklar.</li>
+                    <li><strong class="text-white">Firebase Analytics:</strong> Hangi ekranların kullanıldığını, kayıt ve ödeme adımlarının tamamlanıp tamamlanmadığını ölçer. Uygulama örneği tanımlayıcısı, cihaz ve sürüm bilgileri işlenebilir. Özel ölçüm olaylarında yalnızca önceden tanımlı alanlar kullanılır; isim, iletişim bilgileri, IBAN, işlem tutarı, not, arama metni, hesap veya belge kimliği ve ödeme belirteci gönderilmez.</li>
+                    <li><strong class="text-white">BigQuery ve Looker Studio:</strong> BigQuery aktarımı etkinleştirildiğinde olay tabloları için hedef saklama süresi 365 gündür. Looker Studio raporları yalnızca toplu sonuçları kullanır; bu özetler uzun dönem karşılaştırmaları için süresiz saklanabilir.</li>
+                </ul>
             </div>
 
             <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
-                <h2 class="text-xl font-semibold text-white mb-4">3. Bilgilerin Paylaşımı</h2>
-                <div class="text-slate-400 leading-relaxed whitespace-pre-line">
-Finansal kayıtlarınız (borç/alacak verileriniz) **asla** üçüncü şahıslara satılmaz veya pazarlama amacıyla paylaşılmaz.
-
-Verileriniz sadece aşağıdaki altyapı sağlayıcıları ile teknik zorunluluk kapsamında işlenir:
-• **Google Firebase:** Veritabanı barındırma ve kimlik doğrulama hizmetleri için.
-• **Google AdMob:** Reklam gösterimi için (Cihaz reklam kimliğini kullanabilir).
-
-Yasal bir zorunluluk (mahkeme kararı vb.) olmadıkça verileriniz dışarıya aktarılmaz.
-                </div>
+                <h2 class="text-xl font-semibold text-white mb-4">3. Döviz ve Piyasa Verileri</h2>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    Uygulama içerisindeki döviz ve altın kurları, üçüncü taraf API sağlayıcılarından (CollectAPI) HTTPS üzerinden temin edilmektedir.
+                    Kişisel defter kayıtlarınız bu servislere gönderilmez; ancak teknik istek gereği bağlantı IP adresi ilgili sunucuya ulaşır.
+                </p>
             </div>
 
             <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
                 <h2 class="text-xl font-semibold text-white mb-4">4. Veri Güvenliği</h2>
-                <div class="text-slate-400 leading-relaxed whitespace-pre-line">
-Verilerinizin güvenliği önceliğimizdir:
-
-• Tüm veri iletişimi SSL/TLS şifreleme ile korunur.
-• Veritabanı erişimi, yalnızca kimliği doğrulanmış kullanıcıların kendi verilerine erişebileceği şekilde kısıtlanmıştır (Security Rules).
-• Uygulama içinde ek güvenlik için "Uygulama Kilidi" özelliği sunulmaktadır.
-
-Ancak, dijital ortamda %100 güvenliğin garanti edilemeyeceğini hatırlatırız.
-                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    Verileriniz aktarım sırasında endüstri standardı güvenlik önlemleriyle (SSL/TLS şifreleme) korunmaktadır.
+                    Ancak dijital ortamda %100 güvenliğin teknik olarak imkansız olduğu unutulmamalıdır.
+                </p>
             </div>
 
             <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
-                <h2 class="text-xl font-semibold text-white mb-4">5. Kullanıcı Hakları ve Silme</h2>
-                <div class="text-slate-400 leading-relaxed">
-Kullanıcılar istedikleri zaman uygulama ayarları menüsünden "Hesabı Sil" seçeneğini kullanarak tüm verilerini (borç kayıtları, ayarlar ve kullanıcı hesabı) kalıcı olarak silebilirler. Bu işlem geri alınamaz ve tüm veriler sunucularımızdan anında kaldırılır.
-                </div>
+                <h2 class="text-xl font-semibold text-white mb-4">5. Haklarınız ve Hesap Silme</h2>
+                <p class="text-slate-300 text-sm leading-relaxed mb-3">
+                    Uygulama içerisindeki <strong class="text-white">"Menü &gt; Hesabı Sil"</strong> seçeneği ile Firebase Auth hesabınızı, kendi Firestore verilerinizi,
+                    bağlı işletmelerdeki ekip üyelik kaydınızı ve cihazınızdaki yerel kayıtlar ile fiş dosyalarınızı kalıcı olarak silebilirsiniz.
+                </p>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    RevenueCat müşteri kaydı, patron defterindeki geçmiş personel taslakları veya uygulama dışından silme talepleri için
+                    <a href="/hesap-silme/" class="text-violet-400 hover:text-violet-300 underline">hesap silme sayfasını</a> veya
+                    <a href="mailto:destekborc@akkuyulabs.com.tr" class="text-violet-400 hover:text-violet-300 underline">destekborc@akkuyulabs.com.tr</a> adresini kullanabilirsiniz.
+                    Analytics/BigQuery (hedef 365 gün) ve Crashlytics (yaklaşık 90 gün) teknik günlükleri anlık değil, saklama süresi sonunda otomatik olarak silinir.
+                </p>
             </div>
 
             <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
-                <h2 class="text-xl font-semibold text-white mb-4">6. Değişiklikler</h2>
-                <div class="text-slate-400 leading-relaxed whitespace-pre-line">
-Bu gizlilik politikası, yeni özellikler eklendikçe güncellenebilir. Önemli değişiklikler yapıldığında uygulama içi bildirim ile tarafınıza bilgi verilecektir.
-
-Son güncelleme tarihi: 14 Şubat 2026
-                </div>
-            </div>
-
-            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
-                <h2 class="text-xl font-semibold text-white mb-4">7. İletişim</h2>
-                <div class="text-slate-400 leading-relaxed whitespace-pre-line">
-Gizlilik politikamız veya verileriniz hakkında sorularınız varsa bize ulaşabilirsiniz:
-
-E-posta: destekborc@akkuyulabs.com.tr
-Geliştirici: Akkuyu Labs
-                </div>
+                <h2 class="text-xl font-semibold text-white mb-4">6. İletişim</h2>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    <strong class="text-white">Şirket:</strong> Akkuyu Labs<br>
+                    <strong class="text-white">E-posta:</strong> <a href="mailto:destekborc@akkuyulabs.com.tr" class="text-violet-400 hover:text-violet-300">destekborc@akkuyulabs.com.tr</a><br>
+                    <strong class="text-white">Web:</strong> <a href="https://www.akkuyulabs.com.tr" class="text-violet-400 hover:text-violet-300">www.akkuyulabs.com.tr</a>
+                </p>
             </div>
         </div>
 
-        <div class="mt-12 text-center text-slate-500 text-sm">
-            Bu gizlilik politikası, Google Play Store politikalarına ve yerel yasalara uyumlu olarak hazırlanmıştır.
+        <div id="content-en" class="space-y-6" hidden>
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <p class="text-slate-300 leading-relaxed">
+                    As "Debt Ledger", we prioritize the security and privacy of your personal data. This document explains your rights and our data processing practices.
+                </p>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">1. Collected Data and Purpose</h2>
+                <ul class="space-y-2.5 text-slate-300 text-sm leading-relaxed list-disc pl-5">
+                    <li><strong class="text-white">Identity Info:</strong> Name, email address, and user ID via Google Sign-In. <em>(For authentication and account management)</em></li>
+                    <li><strong class="text-white">Financial &amp; Workspace Data:</strong> Debt/credit records, amounts, due dates, notes, and optional IBAN records (IBAN number, bank name, account holder name) you voluntarily enter. <em>(To provide the service and sync across devices)</em></li>
+                    <li><strong class="text-white">Receipt Archive:</strong> Receipt/voucher photos stay solely on your device. Only metadata (title, date, and local filename) is synced to the cloud.</li>
+                    <li><strong class="text-white">Team / Staff Management (Optional):</strong> When you create an invite code or join a business workspace, invite code, business/owner name, team member name, and staff draft records are stored in the owner's workspace.</li>
+                    <li><strong class="text-white">Purchase &amp; Subscription Data:</strong> In-app subscription and purchase history (<code class="text-violet-300">pro_aylik</code>, <code class="text-violet-300">pro_yillik</code>, <code class="text-violet-300">reklamsiz_yillik</code>) is processed to verify subscription entitlements.</li>
+                    <li><strong class="text-white">Device &amp; Usage Data:</strong> Device model, OS version, app version, approximate location derived from IP address, and in-app interactions. <em>(For crash tracking, configuration, analytics, and performance)</em></li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">2. Third-Party Services</h2>
+                <ul class="space-y-2.5 text-slate-300 text-sm leading-relaxed list-disc pl-5">
+                    <li><strong class="text-white">Google AdMob:</strong> May collect and share with Google advertising services your IP-derived approximate location, app/ad interactions, diagnostics, and Advertising ID / App Set ID for ad serving, measurement, and fraud prevention. In EEA/UK regions, Google UMP consent preferences are applied.</li>
+                    <li><strong class="text-white">RevenueCat &amp; Google Play Billing:</strong> Purchase history and subscription status are processed to verify entitlements. RevenueCat receives a one-way hashed anonymous identifier (<code class="text-violet-300">rc_&lt;hash&gt;</code>) instead of your raw email, name, or raw user ID.</li>
+                    <li><strong class="text-white">Firebase (Auth, Firestore, Crashlytics, Remote Config):</strong> Google infrastructure is used for authentication, encrypted-in-transit storage, remote configuration (installation and version info), and crash reporting. Crashlytics retains technical crash reports for approximately 90 days by default.</li>
+                    <li><strong class="text-white">Firebase Analytics:</strong> Measures screen use and whether record and checkout steps are completed. App instance identifiers, device information, and app versions may be processed. Our custom events use predefined fields and exclude names, contact details, IBANs, ledger amounts, notes, search text, account and document IDs, and payment tokens.</li>
+                    <li><strong class="text-white">BigQuery &amp; Looker Studio:</strong> When BigQuery export is enabled, our retention target for event tables is 365 days. Looker Studio reports use only aggregate results, which may be kept indefinitely for long-term comparisons.</li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">3. Market Data</h2>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    Exchange rates and gold prices in the app are fetched over HTTPS from a third-party API provider (CollectAPI).
+                    Your personal ledger records are not sent to this service; your connection IP address reaches the server as required for network requests.
+                </p>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">4. Data Security</h2>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    Your data is protected in transit by industry-standard security measures (SSL/TLS encryption).
+                    However, 100% security is technically impossible in the digital environment.
+                </p>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">5. Your Rights &amp; Deletion</h2>
+                <p class="text-slate-300 text-sm leading-relaxed mb-3">
+                    You can permanently delete your Firebase Auth account, your own Firestore data, your team membership records in linked businesses,
+                    and local app data/receipt files via <strong class="text-white">"Menu &gt; Delete Account"</strong> within the app.
+                </p>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    For RevenueCat customer records, historical staff drafts stored in an owner's ledger, or deletion requests from outside the app, please visit the
+                    <a href="/hesap-silme/" class="text-violet-400 hover:text-violet-300 underline">account deletion page</a> or email
+                    <a href="mailto:destekborc@akkuyulabs.com.tr" class="text-violet-400 hover:text-violet-300 underline">destekborc@akkuyulabs.com.tr</a>.
+                    Analytics/BigQuery (365-day target) and Crashlytics (approx. 90 days) technical logs expire automatically after their retention periods rather than immediately.
+                </p>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">6. Contact</h2>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    <strong class="text-white">Company:</strong> Akkuyu Labs<br>
+                    <strong class="text-white">Email:</strong> <a href="mailto:destekborc@akkuyulabs.com.tr" class="text-violet-400 hover:text-violet-300">destekborc@akkuyulabs.com.tr</a><br>
+                    <strong class="text-white">Web:</strong> <a href="https://www.akkuyulabs.com.tr" class="text-violet-400 hover:text-violet-300">www.akkuyulabs.com.tr</a>
+                </p>
+            </div>
         </div>
     </div>
 
@@ -209,37 +257,57 @@ Geliştirici: Akkuyu Labs
                         Modern ve kullanıcı dostu mobil uygulamalar geliştiren bağımsız geliştirici stüdyosu.
                     </p>
                 </div>
-                
+
                 <div>
                     <h3 class="text-white font-semibold mb-4">Hızlı Linkler</h3>
                     <ul class="space-y-3">
                         <li><a href="/" class="text-slate-400 hover:text-violet-400 transition-colors duration-200 text-sm">Ana Sayfa</a></li>
-                        <li><a href="/borc-takip.html" class="text-slate-400 hover:text-violet-400 transition-colors duration-200 text-sm">Borç Takip</a></li>
+                        <li><a href="/borc-takip.html" class="text-slate-400 hover:text-violet-400 transition-colors duration-200 text-sm">Borç Defteri</a></li>
                         <li><a href="/ruyani.html" class="text-slate-400 hover:text-violet-400 transition-colors duration-200 text-sm">Rüyani</a></li>
                     </ul>
                 </div>
-                
+
                 <div>
                     <h3 class="text-white font-semibold mb-4">Yasal</h3>
                     <ul class="space-y-3">
-                        <li><a href="/privacy.html" class="text-slate-400 hover:text-violet-400 transition-colors duration-200 text-sm">Gizlilik Politikası</a></li>
-                        <li><a href="/terms.html" class="text-slate-400 hover:text-violet-400 transition-colors duration-200 text-sm">Kullanım Şartları</a></li>
-                        <li><a href="/disclaimer.html" class="text-slate-400 hover:text-violet-400 transition-colors duration-200 text-sm">Sorumluluk Reddi</a></li>
+                        <li><a href="/privacy-borc.html" class="text-slate-400 hover:text-violet-400 transition-colors duration-200 text-sm">Gizlilik Politikası</a></li>
+                        <li><a href="/hesap-silme/" class="text-slate-400 hover:text-violet-400 transition-colors duration-200 text-sm">Hesap Silme</a></li>
+                        <li><a href="/terms-borc.html" class="text-slate-400 hover:text-violet-400 transition-colors duration-200 text-sm">Kullanım Şartları</a></li>
                     </ul>
                 </div>
             </div>
-            
+
             <div class="mt-12 pt-8 border-t border-slate-800 text-center">
-                <p class="text-slate-500 text-sm">
-                    © 2026 Akkuyu Labs. Tüm hakları saklıdır.
-                </p>
+                <p class="text-slate-500 text-sm">© 2026 Akkuyu Labs. Tüm hakları saklıdır.</p>
             </div>
         </div>
     </footer>
 
     <script>
         lucide.createIcons();
-        
+
+        function setLang(lang) {
+            const en = lang === 'en';
+            document.documentElement.lang = en ? 'en' : 'tr';
+            document.getElementById('content-tr').hidden = en;
+            document.getElementById('content-en').hidden = !en;
+            document.getElementById('page-title').textContent = en
+                ? 'Debt Ledger Privacy Policy'
+                : 'Borç Defteri Gizlilik Politikası';
+            document.getElementById('page-meta').textContent = en
+                ? 'Last updated: 25.12.2026'
+                : 'Son güncelleme: 25.12.2026';
+            document.getElementById('back-label').textContent = en ? 'Debt Ledger' : 'Borç Defteri';
+            const btnTr = document.getElementById('btn-tr');
+            const btnEn = document.getElementById('btn-en');
+            btnTr.className = en
+                ? 'px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white'
+                : 'px-3 py-1.5 rounded-lg text-sm font-semibold bg-violet-600 text-white border border-violet-500';
+            btnEn.className = en
+                ? 'px-3 py-1.5 rounded-lg text-sm font-semibold bg-violet-600 text-white border border-violet-500'
+                : 'px-3 py-1.5 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white';
+        }
+
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 20) {
@@ -248,18 +316,12 @@ Geliştirici: Akkuyu Labs
                 navbar.classList.remove('glass', 'border-b', 'border-slate-800');
             }
         });
-        
+
         const menuBtn = document.getElementById('menuBtn');
         const closeMenu = document.getElementById('closeMenu');
         const mobileMenu = document.getElementById('mobileMenu');
-        
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.add('open');
-        });
-        
-        closeMenu.addEventListener('click', () => {
-            mobileMenu.classList.remove('open');
-        });
+        menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+        closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
     </script>
 </body>
 </html>
